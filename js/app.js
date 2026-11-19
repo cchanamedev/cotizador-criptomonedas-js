@@ -1,0 +1,168 @@
+const criptomonedaSelect = document.querySelector('#criptomonedas');
+const monedaSelect = document.querySelector('#moneda');
+const formulario = document.querySelector('#formulario');
+const resultado = document.querySelector('#resultado');
+
+const API_KEY = 'af2e420eadf5e59d544ee233ce70507ec6d7b8afb054c1d4162fb9af00ebf41a';
+
+const objBusqueda = {
+    moneda: '',
+    criptomoneda: ''
+}
+
+// Crear un Promise
+const obtenerCriptomonedas = criptomonedas => new Promise (resolve => {
+    resolve(criptomonedas);
+})
+
+document.addEventListener('DOMContentLoaded', () => {
+    consultarCriptomonedas();
+
+    formulario.addEventListener('submit', submitFormulario);
+
+    criptomonedaSelect.addEventListener('change', leerValor);
+    monedaSelect.addEventListener('change', leerValor);
+});
+
+function consultarCriptomonedas() {    
+    const url = new URL(
+        'https://min-api.cryptocompare.com/data/top/mktcapfull'
+    );
+
+    url.search = new URLSearchParams({
+        limit: 10,
+        tsym: 'USD',
+        api_key: API_KEY
+    });
+
+    fetch(url)
+        .then(respuesta => {
+        if (!respuesta.ok) {
+            throw new Error(`Error HTTP: ${respuesta.status}`);
+        }
+        return respuesta.json();
+    })
+        .then(resultado => obtenerCriptomonedas(resultado.Data))
+        .then(criptomonedas => selectCriptomonedas(criptomonedas))
+        .catch(error => {
+            console.error('Error al consultar las criptomonedas:', error);
+        });
+}
+
+function selectCriptomonedas(criptomonedas) {
+    // console.log(criptomonedas);
+    criptomonedas.forEach(cripto => {
+        // console.log(cripto.CoinInfo)
+        const { Name, FullName } = cripto.CoinInfo;
+
+        const option = document.createElement('option');
+        option.value = Name;
+        option.textContent = FullName;
+        criptomonedaSelect.appendChild(option);
+    });
+}
+
+function leerValor(e) {
+    objBusqueda[e.target.name] = e.target.value
+}
+
+function submitFormulario(e) {
+    e.preventDefault();
+
+    //Validar
+    const { moneda, criptomoneda } = objBusqueda;
+    if(moneda === '' || criptomoneda === '') {
+        mostrarAlerta('Ambos campos son obligatorios');
+        return;
+    }
+    
+    // Consultar la API con los resultados
+    consultarAPI();
+}
+
+function mostrarAlerta(msg) {
+    limpiarHTML();
+
+    const existeAlerta = document.querySelector('.error');
+    if(!existeAlerta) {
+        const divMensaje = document.createElement('div');
+        divMensaje.classList.add('error');
+
+        // Mensaje de error
+        divMensaje.textContent = msg;
+        formulario.appendChild(divMensaje);
+
+        setTimeout(() => {
+            divMensaje.remove();
+        }, 3000);
+    }
+    
+}
+
+function consultarAPI() {
+    const {moneda, criptomoneda} = objBusqueda;
+
+    const url = `https://min-api.cryptocompare.com/data/price?fsym=${criptomoneda}&tsyms=${moneda}&api_key=${API_KEY}`;
+    const url2 = `https://min-api.cryptocompare.com/data/pricemultifull?fsyms=${criptomoneda}&tsyms=${moneda}&api_key=${API_KEY}`;
+
+    mostrarSpinner();
+
+    fetch(url2)
+        .then(respuesta => respuesta.json())
+        .then(cotizacion => mostrarCotizacionHTML(cotizacion.DISPLAY[criptomoneda][moneda]));
+}
+
+function mostrarCotizacionHTML(cotizacion) {
+    limpiarHTML();
+
+    const{ 
+        PRICE, 
+        HIGHDAY, 
+        LOWDAY, 
+        CHANGEPCT24HOUR, 
+        LASTUPDATE 
+    } = cotizacion;
+    
+    const precio = document.createElement('P');
+    precio.classList.add('precio');
+    precio.innerHTML = `El Precio es: <span>${PRICE}</span>`;
+
+    const precioAlto = document.createElement('P');
+    precioAlto.innerHTML = `Precio más alto del día: <span>${HIGHDAY}</span>`;
+
+    const precioBajo = document.createElement('P');
+    precioBajo.innerHTML = `Precio más bajo del día: <span>${LOWDAY}</span>`;
+
+    const ultimasHoras = document.createElement('P');
+    ultimasHoras.innerHTML = `Variación ultimas 24 horas: <span>${CHANGEPCT24HOUR} %</span>`;
+
+    const ultimaActualizacion = document.createElement('P');
+    ultimaActualizacion.innerHTML = `Última actualización: <span>${LASTUPDATE}</span>`;
+
+    resultado.appendChild(precio);
+    resultado.appendChild(precioAlto);
+    resultado.appendChild(precioBajo);
+    resultado.appendChild(ultimasHoras);
+    resultado.appendChild(ultimaActualizacion);
+}
+
+function limpiarHTML() {
+    while(resultado.firstChild) {
+        resultado.removeChild(resultado.firstChild);
+    }
+}
+
+function mostrarSpinner() {
+    limpiarHTML();
+
+    const spinner = document.createElement('DIV');
+    spinner.classList.add('spinner');
+
+    spinner.innerHTML = `
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+    `;
+
+    resultado.appendChild(spinner);
+}
