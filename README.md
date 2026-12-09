@@ -8,7 +8,7 @@ Este proyecto forma parte de mi aprendizaje de JavaScript y está enfocado en la
 
 ## 🚀 Demo
 
-🔗 [Ver aplicación en GitHub Pages](https://cristhianychr.github.io/cotizador-criptomonedas-js/)
+🔗 [Ver aplicación en GitHub Pages](https://codeyotedev.github.io/cotizador-criptomonedas-js/)
 
 > Las consultas requieren una clave válida de CryptoCompare.
 
@@ -101,7 +101,7 @@ cotizador-criptomonedas-js/
 1. Clona el repositorio:
 
    ```bash
-   git clone https://github.com/cristhianychr/cotizador-criptomonedas-js.git
+   git clone https://github.com/codeyotedev/cotizador-criptomonedas-js.git
    ```
 
 2. Accede a la carpeta:
