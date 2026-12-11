@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     monedaSelect.addEventListener('change', leerValor);
 });
 
-function consultarCriptomonedas() {    
+async function consultarCriptomonedas() {    
     const url = new URL(
         'https://min-api.cryptocompare.com/data/top/mktcapfull'
     );
@@ -35,6 +35,7 @@ function consultarCriptomonedas() {
         api_key: API_KEY
     });
 
+    /*
     fetch(url)
         .then(respuesta => {
         if (!respuesta.ok) {
@@ -47,6 +48,16 @@ function consultarCriptomonedas() {
         .catch(error => {
             console.error('Error al consultar las criptomonedas:', error);
         });
+    */
+
+    try {
+        const respuesta = await fetch(url);
+        const resultado = await respuesta.json();
+        const criptomonedas = await obtenerCriptomonedas(resultado.Data);
+        selectCriptomonedas(criptomonedas);
+    } catch (error) {
+        console.log(error);
+    }
 }
 
 function selectCriptomonedas(criptomonedas) {
@@ -99,7 +110,7 @@ function mostrarAlerta(msg) {
     
 }
 
-function consultarAPI() {
+async function consultarAPI() {
     const {moneda, criptomoneda} = objBusqueda;
 
     const url = `https://min-api.cryptocompare.com/data/price?fsym=${criptomoneda}&tsyms=${moneda}&api_key=${API_KEY}`;
@@ -107,9 +118,19 @@ function consultarAPI() {
 
     mostrarSpinner();
 
+    /*
     fetch(url2)
         .then(respuesta => respuesta.json())
         .then(cotizacion => mostrarCotizacionHTML(cotizacion.DISPLAY[criptomoneda][moneda]));
+    */
+
+    try {
+        const respuesta = await fetch(url2);
+        const cotizacion = await respuesta.json();
+        mostrarCotizacionHTML(cotizacion.DISPLAY[criptomoneda][moneda]);
+    } catch (error) {
+        console.log(error);
+    }
 }
 
 function mostrarCotizacionHTML(cotizacion) {

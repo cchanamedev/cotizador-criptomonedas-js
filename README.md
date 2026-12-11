@@ -1,10 +1,10 @@
-# ₿ Cotizador de Criptomonedas
+# 💰 Cotizador de Criptomonedas
 
 Aplicación web desarrollada con **HTML5, CSS3 y JavaScript** que permite consultar cotizaciones de las principales criptomonedas utilizando la API de CryptoCompare.
 
-El usuario puede seleccionar una moneda tradicional y una criptomoneda para obtener información sobre su precio, variación y comportamiento durante las últimas 24 horas.
+El usuario puede seleccionar una criptomoneda y una moneda de referencia para obtener información sobre su precio, valor máximo y mínimo del día, variación de las últimas 24 horas y fecha de actualización.
 
-Este proyecto forma parte de mi aprendizaje de JavaScript y está enfocado en la práctica del consumo de APIs externas, programación asíncrona y manipulación dinámica del DOM.
+Este proyecto forma parte de mi aprendizaje de JavaScript y está enfocado en reforzar la programación asíncrona mediante `async/await`, el manejo de promesas y el consumo de APIs externas.
 
 ## 🚀 Demo
 
@@ -18,65 +18,99 @@ Este proyecto forma parte de mi aprendizaje de JavaScript y está enfocado en la
 
 ## ✨ Funcionalidades
 
-- **Seleccionar moneda:** permite elegir entre dólares estadounidenses (USD), soles peruanos (PEN), pesos mexicanos (MXN), pesos argentinos (ARG), libras esterlinas (GBP) y euros (EUR).
-- **Consultar criptomonedas:** obtiene las 10 principales criptomonedas según su capitalización de mercado.
-- **Seleccionar criptomoneda:** permite elegir la criptomoneda que se desea cotizar.
-- **Consultar cotizaciones:** obtiene el precio de la criptomoneda en la moneda seleccionada.
-- **Visualizar precio actual:** muestra el valor de la criptomoneda.
-- **Consultar precio máximo y mínimo:** presenta los valores más altos y bajos registrados durante el día.
-- **Consultar variación porcentual:** muestra el cambio porcentual de las últimas 24 horas.
-- **Mostrar última actualización:** presenta la información de actualización proporcionada por la API.
-- **Validar formulario:** verifica que ambos campos hayan sido seleccionados antes de realizar la consulta.
-- **Indicador de carga:** muestra un spinner mientras se obtiene la información.
+- **Selección de moneda:** permite elegir entre dólar estadounidense (USD), peso mexicano (MXN), libra esterlina (GBP) y euro (EUR) y otras monedas.
+- **Selección de criptomonedas:** obtiene dinámicamente las 10 principales criptomonedas según su capitalización de mercado.
+- **Consulta de cotizaciones:** permite consultar el precio de una criptomoneda en la moneda seleccionada.
+- **Información del mercado:** muestra el precio actual, el valor máximo y mínimo del día.
+- **Variación de precio:** presenta el porcentaje de variación de las últimas 24 horas.
+- **Última actualización:** muestra la fecha y hora de la última actualización proporcionada por la API.
+- **Validación del formulario:** comprueba que ambos campos hayan sido seleccionados antes de realizar la consulta.
+- **Indicador de carga:** muestra un spinner mientras se procesa la solicitud.
+- **Manejo de errores:** utiliza `try...catch` para gestionar posibles errores durante las peticiones asíncronas.
 
 ## 🛠️ Tecnologías utilizadas
 
-- **HTML5:** estructura de la aplicación y formulario de cotización.
-- **CSS3:** estilos personalizados y animaciones.
+- **HTML5:** estructura de la aplicación.
+- **CSS3:** estilos personalizados.
+- **Skeleton CSS:** sistema ligero de diseño y cuadrícula.
 - **Normalize.css:** normalización de estilos entre navegadores.
-- **Skeleton CSS:** framework ligero para la estructura y el diseño responsive.
 - **JavaScript (ES6+):** lógica de la aplicación y manipulación del DOM.
-- **Fetch API:** comunicación con servicios externos.
-- **CryptoCompare API:** obtención de información y cotizaciones de criptomonedas.
-- **Git y GitHub:** control de versiones y publicación del proyecto.
+- **Fetch API:** realización de solicitudes HTTP.
+- **CryptoCompare API:** servicio externo para obtener información del mercado de criptomonedas.
 
 ## 🧠 Conceptos de JavaScript aplicados
 
-- Manipulación del DOM con `querySelector`, `createElement` y `appendChild`.
-- Gestión de eventos con `addEventListener`.
-- Prevención del comportamiento predeterminado con `preventDefault()`.
-- Consumo de APIs mediante `fetch()`.
-- Programación asíncrona con promesas y encadenamiento de `.then()`.
-- Creación de promesas mediante `new Promise()`.
+- Programación asíncrona con `async/await`.
+- Creación y utilización de promesas.
+- Manejo de errores mediante `try...catch`.
+- Consumo de APIs con Fetch API.
 - Procesamiento de respuestas JSON.
+- Manipulación del DOM.
+- Gestión de eventos con `addEventListener`.
 - Desestructuración de objetos.
-- Funciones flecha.
 - Template literals.
-- Métodos de objetos y acceso dinámico a propiedades.
-- Construcción de URLs mediante `URL` y `URLSearchParams`.
-- Validación de formularios.
+- Métodos de objetos y arreglos.
 - Creación dinámica de elementos HTML.
-- Manipulación de clases CSS con `classList`.
+- Validación de formularios.
+- Manipulación de clases CSS mediante `classList`.
 - Temporizadores con `setTimeout()`.
+- Construcción de URLs y parámetros de consulta con `URL` y `URLSearchParams`.
 
-## 🌐 API utilizada
+## 🌐 Integración con CryptoCompare API
 
-El proyecto utiliza **CryptoCompare API**, un servicio que proporciona información sobre precios y datos del mercado de criptomonedas.
+La aplicación utiliza la [API de CryptoCompare](https://min-api.cryptocompare.com/documentation) para obtener información sobre las criptomonedas.
 
-Se utilizan los siguientes endpoints:
+### Endpoints utilizados
 
 | Endpoint | Funcionalidad |
 |---|---|
-| `/data/top/mktcapfull` | Obtiene las 10 principales criptomonedas según capitalización de mercado. |
-| `/data/pricemultifull` | Obtiene información detallada de cotización para las criptomonedas y monedas seleccionadas. |
+| `/data/top/mktcapfull` | Obtiene las 10 principales criptomonedas según su capitalización de mercado. |
+| `/data/pricemultifull` | Obtiene información detallada sobre la cotización de una criptomoneda. |
 
-### Información consultada
+### Información obtenida
 
-- Precio actual.
-- Precio máximo del día.
-- Precio mínimo del día.
-- Variación porcentual de las últimas 24 horas.
-- Fecha y hora de última actualización proporcionada por la API.
+- Precio de la criptomoneda (`PRICE`).
+- Precio máximo del día (`HIGHDAY`).
+- Precio mínimo del día (`LOWDAY`).
+- Variación porcentual de las últimas 24 horas (`CHANGEPCT24HOUR`).
+- Última actualización (`LASTUPDATE`).
+
+## ⚙️ Instalación y ejecución
+
+### Requisitos
+
+- Navegador web actualizado.
+- Visual Studio Code (recomendado).
+- Extensión Live Server (recomendada).
+- API Key de CryptoCompare.
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/cchanamedev/cotizador-criptomonedas-async-await.git
+```
+
+### 2. Acceder a la carpeta del proyecto
+
+```bash
+cd cotizador-criptomonedas-js
+```
+
+### 3. Configurar la API Key
+
+Obtén una clave de acceso desde [CryptoCompare](https://www.cryptocompare.com/).
+
+En el archivo `js/app.js`, configura tu clave:
+
+```javascript
+const API_KEY = 'TU_API_KEY';
+```
+
+### 4. Ejecutar la aplicación
+
+Abre el archivo `index.html` directamente en tu navegador o utiliza la extensión Live Server de Visual Studio Code.
+
+No se requiere instalar dependencias adicionales ni iniciar un servidor backend.
 
 ## 📂 Estructura del proyecto
 
@@ -96,39 +130,15 @@ cotizador-criptomonedas-js/
 └── README.md
 ```
 
-## ⚙️ Instalación y ejecución
-
-1. Clona el repositorio:
-
-   ```bash
-   git clone https://github.com/cchanamedev/cotizador-criptomonedas-js.git
-   ```
-
-2. Accede a la carpeta:
-
-   ```bash
-   cd cotizador-criptomonedas-js
-   ```
-
-3. Configura una clave válida de CryptoCompare en `js/app.js`:
-
-   ```javascript
-   const API_KEY = 'YOUR_API_KEY';
-   ```
-
-4. Abre `index.html` en tu navegador.
-
-No es necesario instalar dependencias adicionales ni configurar un servidor backend.
-
 ## 📌 Aprendizajes
 
-Este proyecto me permitió practicar el consumo de APIs financieras y comprender cómo obtener y procesar información de cotizaciones mediante solicitudes HTTP.
+Este proyecto me permitió reforzar mis conocimientos sobre programación asíncrona en JavaScript, especialmente mediante el uso de `async/await` para consumir APIs externas y obtener información de manera dinámica.
 
-También reforcé el manejo de promesas, la construcción dinámica de URLs, la validación de formularios y la manipulación del DOM para presentar información actualizada.
+También practiqué la creación y utilización de promesas, el manejo de errores con `try...catch`, la construcción de URLs con parámetros de consulta y la manipulación del DOM para representar los resultados obtenidos.
 
 ## 👨‍💻 Autor
 
-Proyecto desarrollado como parte de mi formación práctica en JavaScript y desarrollo web.
+Proyecto desarrollado como parte de mi proceso de aprendizaje y formación en JavaScript y desarrollo web.
 
 **Cristhian Chanamé**  
 Estudiante de Ingeniería de Software.
