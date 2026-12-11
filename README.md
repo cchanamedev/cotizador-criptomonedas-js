@@ -18,7 +18,7 @@ Este proyecto forma parte de mi aprendizaje de JavaScript y está enfocado en re
 
 ## ✨ Funcionalidades
 
-- **Selección de moneda:** permite elegir entre dólar estadounidense (USD), peso mexicano (MXN), libra esterlina (GBP) y euro (EUR) y otras monedas.
+- **Selección de moneda:** permite elegir entre dólar estadounidense (USD), peso mexicano (MXN), libra esterlina (GBP), euro (EUR) y otras monedas.
 - **Selección de criptomonedas:** obtiene dinámicamente las 10 principales criptomonedas según su capitalización de mercado.
 - **Consulta de cotizaciones:** permite consultar el precio de una criptomoneda en la moneda seleccionada.
 - **Información del mercado:** muestra el precio actual, el valor máximo y mínimo del día.
